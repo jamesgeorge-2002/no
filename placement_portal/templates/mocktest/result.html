@@ -1,0 +1,102 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="mb-8 flex justify-between items-end">
+    <div>
+        <h2 class="text-3xl font-extrabold text-gray-900 tracking-tight">Your Performance History</h2>
+        <p class="mt-2 text-lg text-gray-500">Track your mock interview progress over time.</p>
+    </div>
+    <a href="{% url 'take_test' %}"
+        class="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md shadow-sm text-white bg-indigo-600 hover:bg-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 transition-colors">
+        <svg class="mr-2 -ml-1 h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"></path>
+        </svg>
+        Take New Test
+    </a>
+</div>
+
+<div class="space-y-6">
+    {% for r in results %}
+    <div
+        class="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 flex flex-col md:flex-row md:items-center justify-between group hover:shadow-md transition-shadow relative overflow-hidden">
+
+        <!-- Score-based background tint indicator -->
+        <div
+            class="absolute top-0 left-0 w-2 h-full {% if r.score > r.total|add:'-3' %}bg-green-500{% elif r.score > r.total|add:'-5' %}bg-yellow-500{% else %}bg-red-500{% endif %}">
+        </div>
+
+        <div class="pl-4 mb-4 md:mb-0">
+            <div class="flex items-center mb-1">
+                <svg class="w-5 h-5 mr-2 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                        d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z">
+                    </path>
+                </svg>
+                <p class="text-sm font-medium text-gray-500">{{ r.date_taken|date:"d M Y, h:i A" }}</p>
+            </div>
+            <p class="text-xl font-bold text-gray-900">General Technical Screen</p>
+        </div>
+
+        <div class="flex items-center space-x-6">
+            <div class="text-right">
+                <p class="text-sm text-gray-500 font-medium mb-1">Final Score</p>
+                <div class="flex items-baseline">
+                    <span
+                        class="text-3xl font-black {% if r.score > r.total|add:'-3' %}text-green-600{% elif r.score > r.total|add:'-5' %}text-yellow-600{% else %}text-red-600{% endif %}">{{
+                        r.score }}</span>
+                    <span class="text-lg text-gray-400 ml-1">/ {{ r.total }}</span>
+                </div>
+            </div>
+
+            <div class="h-12 w-px bg-gray-200 hidden md:block"></div>
+
+            <div class="w-32 text-center">
+                {% if r.score > r.total|add:'-3' %}
+                <span
+                    class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold bg-green-100 text-green-800">
+                    <svg class="mr-1.5 h-4 w-4 text-green-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Ready Focus
+                </span>
+                {% elif r.score > r.total|add:'-5' %}
+                <span
+                    class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold bg-yellow-100 text-yellow-800">
+                    <svg class="mr-1.5 h-4 w-4 text-yellow-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                    </svg>
+                    Keep Studying
+                </span>
+                {% else %}
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-sm font-bold bg-red-100 text-red-800">
+                    <svg class="mr-1.5 h-4 w-4 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z">
+                        </path>
+                    </svg>
+                    Critical Weakness
+                </span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="text-center bg-white rounded-2xl border border-dashed border-gray-300 py-16 px-4">
+        <svg class="mx-auto h-12 w-12 text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z">
+            </path>
+        </svg>
+        <h3 class="text-lg font-medium text-gray-900">No tests taken yet</h3>
+        <p class="mt-1 text-gray-500">Get started by taking your first mock technical interview.</p>
+        <div class="mt-6">
+            <a href="{% url 'take_test' %}"
+                class="inline-flex items-center px-4 py-2 border border-transparent shadow-sm text-sm font-medium rounded-md text-white bg-indigo-600 hover:bg-indigo-700">
+                Start Mock Test
+            </a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
